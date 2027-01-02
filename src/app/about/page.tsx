@@ -2,10 +2,11 @@ import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { Container } from "@/components/layout/container";
 import { Portrait } from "@/components/hero/portrait";
 import { Card } from "@/components/ui/card";
-import { experience } from "@/content/experience";
+import { experience, yearsOfExperience } from "@/content/experience";
 import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
 import { pageMetadata, profilePageJsonLd } from "@/lib/seo";
+import { connection } from "next/server";
 import Link from "next/link";
 
 export const metadata = pageMetadata({
@@ -15,7 +16,9 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // Render per request so the experience total stays current without a deploy.
+  await connection();
   const roles = experience.map((role) => ({
     ...role,
     projects: role.projectSlugs.flatMap((slug) => {
@@ -42,6 +45,7 @@ export default function AboutPage() {
             <h2 id="experience" className="font-display text-4xl text-ink">
               Experience
             </h2>
+            <p className="mt-3 text-secondary">{yearsOfExperience()} years of professional experience.</p>
             <ExperienceTimeline roles={roles} />
           </section>
         </div>

@@ -1,9 +1,11 @@
-import { Bot, Braces, Cloud, Sparkles } from "lucide-react";
+import { Bot, Braces, Cloud, Layers, ScanSearch, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { brandPaths } from "@/components/stack/brand-paths";
 
 const fallbacks: Record<string, LucideIcon> = {
   AWS: Cloud,
+  BullMQ: Layers,
+  pgvector: ScanSearch,
   "OpenAI APIs": Bot,
   "LLM integrations": Sparkles,
   "REST APIs": Braces,

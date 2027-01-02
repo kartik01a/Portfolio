@@ -1,11 +1,12 @@
 import { Container } from "@/components/layout/container";
 import { TrackedLink } from "@/components/analytics/tracked-link";
-import { experience } from "@/content/experience";
+import { education, experience, yearsOfExperience } from "@/content/experience";
 import { skills } from "@/content/stack";
 import { projects, ownershipLabel } from "@/content/projects";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { PrintButton } from "@/components/resume/print-button";
+import { connection } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,7 +17,9 @@ export const metadata = pageMetadata({
   path: "/resume",
 });
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  // Render per request so the experience total stays current without a deploy.
+  await connection();
   const pdfPath = path.join(process.cwd(), "public/resume/Kartik-Singh-Bisht-Resume.pdf");
   const hasPdf = fs.existsSync(pdfPath);
 
@@ -69,6 +72,7 @@ export default function ResumePage() {
 
       <section className="mt-12">
         <h2 className="font-display text-3xl">Experience</h2>
+        <p className="mt-3 text-secondary">{yearsOfExperience()} years of professional experience.</p>
         {experience.map((role) => (
           <article key={role.company} className="mt-6">
             <h3 className="text-lg">
@@ -106,6 +110,13 @@ export default function ResumePage() {
       <section className="mt-12">
         <h2 className="font-display text-3xl">Skills</h2>
         <p className="mt-4 text-secondary">{skills.join(" · ")}</p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-3xl">Education</h2>
+        <h3 className="mt-6 text-lg">{education.school}</h3>
+        <p className="font-mono text-xs text-muted">{education.dates}</p>
+        <p className="mt-2 text-secondary">{education.degree}</p>
       </section>
     </Container>
   );

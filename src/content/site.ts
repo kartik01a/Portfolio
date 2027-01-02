@@ -7,7 +7,7 @@ export const site = {
   email: "kartiksinghbisht1@gmail.com",
   location: "Chandigarh, India",
   timezoneLabel: "IST, UTC+5:30",
-  availability: "Taking one new project from November 2026",
+  availability: "Taking on new projects",
   replyTime: "Replies within one business day",
   openToFullTime: true,
   remotePreference: "Open to remote roles",

@@ -1,3 +1,4 @@
+import { yearsOfExperience } from "@/content/experience";
 import { feedback } from "@/content/feedback";
 import { site } from "@/content/site";
 import { adjacentProjects, featuredProjects, projects } from "@/content/projects";
@@ -44,6 +45,14 @@ describe("rateLimit", () => {
     vi.setSystemTime(new Date("2026-10-05T00:00:02Z"));
     expect(rateLimit(key, 2, 1_000).ok).toBe(true);
     vi.useRealTimers();
+  });
+});
+
+describe("yearsOfExperience", () => {
+  it("counts completed years from January 2024", () => {
+    expect(yearsOfExperience(new Date("2026-12-31T00:00:00Z"))).toBe(2);
+    expect(yearsOfExperience(new Date("2027-01-02T00:00:00Z"))).toBe(3);
+    expect(yearsOfExperience(new Date("2028-01-01T00:00:00Z"))).toBe(4);
   });
 });
 

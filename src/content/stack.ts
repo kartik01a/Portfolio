@@ -7,12 +7,12 @@ export const stack = [
   {
     index: "02",
     title: "Backend",
-    items: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Supabase"],
+    items: ["Node.js", "Express", "PostgreSQL", "pgvector", "MongoDB", "Supabase", "Redis", "BullMQ"],
   },
   {
     index: "03",
     title: "Cloud",
-    items: ["AWS", "Docker", "GitHub Actions", "Vercel"],
+    items: ["AWS", "Docker", "GitHub Actions", "Vercel", "Google Cloud Run", "Cloudflare"],
   },
   {
     index: "04",
