@@ -14,7 +14,7 @@ export const site = {
   noticePeriod: "Shared on request",
   description:
     "Next.js developer and full-stack developer in India. Kartik Singh Bisht builds production SaaS, web applications, and AI features. Hire on Upwork or book a call.",
-  contentUpdatedAt: "2026-10-05",
+  contentUpdatedAt: "2027-01-02",
   eyebrow: "Full-stack + AI developer · Chandigarh, India (IST)",
   headline:
     "I build and ship SaaS products end to end: frontend, backend, integrations and AI.",
